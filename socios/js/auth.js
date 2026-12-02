@@ -1,59 +1,54 @@
-// js/auth.js
+/* =====================================================================
+   auth.js — login, registro, logout y perfil del usuario actual
+   Requiere: supabase.js y common.js cargados antes.
+   ===================================================================== */
 
+// Devuelve {id, email, nombre, rol} del usuario con sesión, o null
+async function obtenerPerfil() {
+  var sb = window.supabaseClient;
+  var r = await sb.auth.getUser();
+  var user = r.data && r.data.user;
+  if (!user) return null;
+
+  var p = await sb.from('usuarios').select('id, email, nombre, rol').eq('id', user.id).single();
+  if (p.error || !p.data) return null;
+
+  p.data.rol = String(p.data.rol || '').trim().toLowerCase();
+  return p.data;
+}
+
+// Devuelve {ok:true, destino} o {ok:false, error}
 async function login(email, password) {
-  const btnLogin = document.querySelector('.login-btn');
-  if (btnLogin) { btnLogin.disabled = true; btnLogin.textContent = 'Entrando...'; }
+  var sb = window.supabaseClient;
+  var r = await sb.auth.signInWithPassword({ email: email, password: password });
+  if (r.error) return { ok: false, error: 'Correo o contraseña incorrectos' };
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-
-  if (error) {
-    console.error('Error en login:', error.message);
-    mostrarError('Usuario o contraseña incorrectos');
-    if (btnLogin) { btnLogin.disabled = false; btnLogin.textContent = 'Entrar'; }
-    return;
+  var perfil = await obtenerPerfil();
+  if (!perfil) {
+    await sb.auth.signOut();
+    return { ok: false, error: 'No se encontró tu perfil. Contacta al administrador.' };
   }
 
-  // Obtener rol del usuario
-  const { data: perfil, error: errorPerfil } = await supabaseClient
-    .from('usuarios')
-    .select('rol')
-    .eq('id', data.user.id)
-    .single();
-
-  if (errorPerfil || !perfil?.rol) {
-    console.error('No se encontró perfil:', errorPerfil);
-    mostrarError('No se encontró tu perfil. Contacta al administrador.');
-    if (btnLogin) { btnLogin.disabled = false; btnLogin.textContent = 'Entrar'; }
-    return;
+  var destino = FDA.rutaPorRol(perfil.rol);
+  if (destino === 'login.html') {
+    await sb.auth.signOut();
+    return { ok: false, error: 'Rol no reconocido: ' + perfil.rol };
   }
-
-  const rol = perfil.rol.trim().toLowerCase();
-  console.log('Login exitoso. Rol:', rol);
-
-  // Redirigir según rol
-  if (rol === 'admin' || rol === 'super_chambelan') {
-    window.location.href = 'admin-horarios.html';
-  } else if (rol === 'chambelan') {
-    window.location.href = 'mi-horario.html';
-  } else {
-    mostrarError('Rol no reconocido: ' + rol);
-    if (btnLogin) { btnLogin.disabled = false; btnLogin.textContent = 'Entrar'; }
-  }
+  return { ok: true, destino: destino };
 }
 
-function mostrarError(msg) {
-  let el = document.getElementById('login-error');
-  if (!el) {
-    el = document.createElement('p');
-    el.id = 'login-error';
-    el.style.cssText = 'color:#e74c3c;font-size:0.9rem;margin-top:12px;text-align:center;';
-    document.querySelector('.login-card')?.appendChild(el);
-  }
-  el.textContent = msg;
+// Devuelve {ok:true} o {ok:false, error}
+async function registrar(nombre, email, password) {
+  var r = await window.supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: { data: { nombre: nombre } }
+  });
+  if (r.error) return { ok: false, error: r.error.message };
+  return { ok: true };
 }
 
-// Logout global — disponible en todas las páginas que incluyan auth.js
 async function logout() {
-  await supabaseClient.auth.signOut();
-  window.location.href = '../../index.html';
+  await window.supabaseClient.auth.signOut();
+  window.location.href = 'login.html';
 }

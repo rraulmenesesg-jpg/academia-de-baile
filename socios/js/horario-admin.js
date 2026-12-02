@@ -1,286 +1,246 @@
-// js/horario-admin.js
+/* =====================================================================
+   horario-admin.js — panel de administración de horarios
+   Pestañas: Chambelanes (tabla "horarios") y Clases públicas
+   ("clases_publicas"). Clic en una celda vacía = nuevo evento ahí;
+   clic en una celda con evento = editar / eliminar.
+   ===================================================================== */
+(function () {
+  'use strict';
 
-const horariosFijos = [
-  { clave: "1300", inicio: "1:00",  fin: "2:30"  },
-  { clave: "1430", inicio: "2:30",  fin: "4:00"  },
-  { clave: "1600", inicio: "4:00",  fin: "5:30"  },
-  { clave: "1730", inicio: "5:30",  fin: "7:00"  },
-  { clave: "1900", inicio: "7:00",  fin: "8:30"  },
-  { clave: "2030", inicio: "8:30",  fin: "9:30"  }
-];
+  var sb = window.supabaseClient;
+  var esc = FDA.esc;
 
-const dias      = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
-const diasLower = dias.map(d => d.toLowerCase().replace('é', 'e'));
+  var TABLAS = { chambelanes: 'horarios', clases: 'clases_publicas' };
 
-let eventoActual  = null;
-let tablaActual   = null;
-let pestañaActiva = 'chambelanes';
-let rolUsuario    = null;
+  var state = {
+    tab: 'chambelanes',
+    editando: null,        // id del evento que se edita (null = nuevo)
+    horarios: [],
+    clases: [],
+    chambelanes: []
+  };
 
-// ─────────────────────────────────────────────────────────────
-// INIT — guard.js ya verificó sesión y rol, aquí solo cargamos
-// ─────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', async () => {
+  var modal, modalEl;
 
-  const { data: { user } } = await supabaseClient.auth.getUser();
-  if (!user) return;
+  function $(id) { return document.getElementById(id); }
 
-  const { data: perfil } = await supabaseClient
-    .from('usuarios')
-    .select('rol, nombre')
-    .eq('id', user.id)
-    .single();
-
-  if (!perfil) return;
-
-  rolUsuario = perfil.rol.trim().toLowerCase();
-
-  // Mostrar badge de rol
-  const badge = document.getElementById('rol-badge');
-  if (badge) badge.textContent = (perfil.nombre || user.email) + ' · ' + rolUsuario;
-
-  // Mostrar pestaña registro solo para admin
-  if (rolUsuario === 'admin') {
-    document.getElementById('tab-registro')?.classList.remove('d-none');
+  function nombreChambelan(email) {
+    if (!email) return null;
+    for (var i = 0; i < state.chambelanes.length; i++) {
+      if (state.chambelanes[i].email === email) return state.chambelanes[i].nombre || email;
+    }
+    return email;
   }
 
-  await cargarListaChambelanes();
-  await cargarGridChambelanes();
-  await cargarGridClases();
+  /* ---------------- carga de datos ---------------- */
+  async function recargar() {
+    var r = await Promise.all([
+      sb.from('usuarios').select('email, nombre, rol').order('nombre'),
+      sb.from('horarios').select('id, dia, hora_inicio, quinceanera, sede, notas, chambelan_email'),
+      sb.from('clases_publicas').select('id, dia, hora_inicio, nombre_clase, sede, notas')
+    ]);
 
-  // Escuchar cambio de pestaña
-  document.querySelectorAll('#adminTabs .nav-link').forEach(tab => {
-    tab.addEventListener('shown.bs.tab', e => {
-      pestañaActiva = e.target.id.replace('-tab', '');
-      ajustarModalSegunPestana();
+    var fallo = r.filter(function (x) { return x.error; })[0];
+    if (fallo) {
+      console.error(fallo.error);
+      FDA.toast('No se pudieron cargar los datos', 'error');
+      return;
+    }
+
+    state.chambelanes = r[0].data.filter(function (u) { return u.rol !== 'admin'; });
+    state.horarios = r[1].data;
+    state.clases = r[2].data;
+
+    pintarSelectChambelanes();
+    pintarGrids();
+    pintarStats();
+  }
+
+  /* ---------------- pintado ---------------- */
+  function celdaChambelan(ev) {
+    var nombre = nombreChambelan(ev.chambelan_email);
+    return '<strong>' + esc(ev.quinceanera) + '</strong>' +
+      (ev.sede ? '<small>' + esc(ev.sede) + '</small>' : '') +
+      (ev.notas ? '<small>' + esc(ev.notas) + '</small>' : '') +
+      (nombre ? '<span class="chip">' + esc(nombre) + '</span>' : '<span class="chip chip-alerta">Sin chambelán</span>');
+  }
+
+  function celdaClase(c) {
+    return '<strong>' + esc(c.nombre_clase) + '</strong>' +
+      (c.sede ? '<small>' + esc(c.sede) + '</small>' : '') +
+      (c.notas ? '<small>' + esc(c.notas) + '</small>' : '');
+  }
+
+  function pintarGrids() {
+    $('grid-chambelanes').innerHTML = FDA.construirGrid(state.horarios, celdaChambelan, true);
+    $('grid-clases').innerHTML = FDA.construirGrid(state.clases, celdaClase, true);
+  }
+
+  function pintarStats() {
+    $('statEventos').textContent = state.horarios.length;
+    $('statClases').textContent = state.clases.length;
+    $('statChambelanes').textContent = state.chambelanes.length;
+    $('statSinAsignar').textContent = state.horarios.filter(function (e) { return !e.chambelan_email; }).length;
+  }
+
+  function pintarSelectChambelanes() {
+    var sel = $('modalChambelan');
+    var actual = sel.value;
+    sel.innerHTML = '';
+    var vacio = document.createElement('option');
+    vacio.value = '';
+    vacio.textContent = '-- Sin asignar --';
+    sel.appendChild(vacio);
+    state.chambelanes.forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c.email;
+      o.textContent = c.nombre || c.email;
+      sel.appendChild(o);
     });
-  });
-});
-
-// ─────────────────────────────────────────────────────────────
-// CARGAR LISTA DE CHAMBELANES (select del modal)
-// ─────────────────────────────────────────────────────────────
-async function cargarListaChambelanes() {
-  const select = document.getElementById('modalChambelan');
-  if (!select) return;
-
-  select.innerHTML = '<option value="">-- Sin asignar --</option>';
-
-  const { data, error } = await supabaseClient
-    .from('usuarios')
-    .select('email, nombre')
-    .eq('rol', 'chambelan')
-    .order('nombre');
-
-  if (error) { console.error('Error cargando chambelanes:', error); return; }
-
-  data.forEach(c => {
-    const opt       = document.createElement('option');
-    opt.value       = c.email;
-    opt.textContent = c.nombre || c.email;
-    select.appendChild(opt);
-  });
-}
-
-// ─────────────────────────────────────────────────────────────
-// GRIDS
-// ─────────────────────────────────────────────────────────────
-async function cargarGridChambelanes() {
-  const container = document.getElementById('grid-chambelanes');
-  if (!container) return;
-  container.innerHTML = '<p class="text-center text-muted">Cargando...</p>';
-
-  const { data: eventos, error } = await supabaseClient
-    .from('horarios')
-    .select('id, dia, hora_inicio, quinceanera, sede, notas, chambelan_email');
-
-  if (error) {
-    container.innerHTML = '<p class="text-danger text-center">Error al cargar</p>';
-    return;
+    sel.value = actual;
   }
-  container.innerHTML = `<div class="horario">${buildGrid(eventos, 'horarios')}</div>`;
-}
 
-async function cargarGridClases() {
-  const container = document.getElementById('grid-clases');
-  if (!container) return;
-  container.innerHTML = '<p class="text-center text-muted">Cargando...</p>';
-
-  const { data: clases, error } = await supabaseClient
-    .from('clases_publicas')
-    .select('id, dia, hora_inicio, nombre_clase, sede, notas');
-
-  if (error) {
-    container.innerHTML = '<p class="text-danger text-center">Error al cargar</p>';
-    return;
+  /* ---------------- modal ---------------- */
+  function diaCanonico(d) {
+    for (var i = 0; i < FDA.DIAS.length; i++) if (FDA.normDia(FDA.DIAS[i]) === FDA.normDia(d)) return FDA.DIAS[i];
+    return FDA.DIAS[0];
   }
-  container.innerHTML = `<div class="horario">${buildGrid(clases, 'clases_publicas')}</div>`;
-}
 
-// ─────────────────────────────────────────────────────────────
-// HELPER — construye HTML del grid
-// ─────────────────────────────────────────────────────────────
-function buildGrid(registros, tabla) {
-  const esChambelanes = tabla === 'horarios';
-  let html = `<div class="celda"></div>`;
-  dias.forEach(d => html += `<div class="dia">${d}</div>`);
+  function ajustarModalSegunPestana() {
+    var esCh = state.tab === 'chambelanes';
+    $('grupoChambelanes').classList.toggle('d-none', !esCh);
+    $('grupoChambelanes2').classList.toggle('d-none', !esCh);
+    $('grupoClases').classList.toggle('d-none', esCh);
+  }
 
-  horariosFijos.forEach(h => {
-    html += `<div class="hora">${h.inicio} - ${h.fin}</div>`;
-    diasLower.forEach(diaLower => {
-      const ev = registros.find(r =>
-        r.dia.toLowerCase().replace('é','e') === diaLower &&
-        r.hora_inicio === h.inicio
-      );
+  function mostrarErrorModal(msg) {
+    var box = $('modalError');
+    box.textContent = msg || '';
+    box.classList.toggle('d-none', !msg);
+  }
 
-      let contenido = '';
-      if (ev) {
-        if (esChambelanes) {
-          contenido = `
-            <strong>${ev.quinceanera || ''}</strong><br>
-            <small>${ev.sede || ''}</small><br>
-            <small class="text-muted">${ev.chambelan_email || 'Sin asignar'}</small><br>
-            <button class="btn btn-sm btn-outline-danger mt-1"
-              onclick="event.stopPropagation(); borrarEvento('${ev.id}','horarios')">🗑</button>`;
-        } else {
-          contenido = `
-            <strong>${ev.nombre_clase || ''}</strong><br>
-            <small>${ev.sede || ''}</small><br>
-            <small>${ev.notas || ''}</small><br>
-            <button class="btn btn-sm btn-outline-danger mt-1"
-              onclick="event.stopPropagation(); borrarEvento('${ev.id}','clases_publicas')">🗑</button>`;
-        }
+  function abrirModal(opts) {
+    var esCh = state.tab === 'chambelanes';
+    var lista = esCh ? state.horarios : state.clases;
+    var ev = opts.id ? lista.filter(function (x) { return String(x.id) === String(opts.id); })[0] : null;
+
+    state.editando = ev ? ev.id : null;
+    mostrarErrorModal('');
+    ajustarModalSegunPestana();
+
+    $('modalTitle').textContent = ev ? 'Editar evento' : 'Nuevo evento';
+    $('btnEliminar').classList.toggle('d-none', !ev);
+
+    $('modalDia').value = diaCanonico(ev ? ev.dia : (opts.dia || 'Lunes'));
+    $('modalHora').value = ev ? ev.hora_inicio : (opts.hora || '1:00');
+    $('modalSede').value = ev ? (ev.sede || '') : '';
+    $('modalNotas').value = ev ? (ev.notas || '') : '';
+    $('modalQuinceanera').value = ev && esCh ? (ev.quinceanera || '') : '';
+    $('modalChambelan').value = ev && esCh ? (ev.chambelan_email || '') : '';
+    $('modalNombreClase').value = ev && !esCh ? (ev.nombre_clase || '') : '';
+
+    modal.show();
+  }
+
+  async function guardar() {
+    var esCh = state.tab === 'chambelanes';
+    var tabla = TABLAS[state.tab];
+
+    var datos = {
+      dia: $('modalDia').value,
+      hora_inicio: $('modalHora').value,
+      sede: $('modalSede').value.trim() || null,
+      notas: $('modalNotas').value.trim() || null
+    };
+
+    if (esCh) {
+      datos.quinceanera = $('modalQuinceanera').value.trim();
+      datos.chambelan_email = $('modalChambelan').value || null;
+      if (!datos.quinceanera) return mostrarErrorModal('El nombre de la quinceañera es obligatorio.');
+    } else {
+      datos.nombre_clase = $('modalNombreClase').value.trim();
+      if (!datos.nombre_clase) return mostrarErrorModal('El nombre de la clase es obligatorio.');
+    }
+
+    // Una celda solo muestra un evento: evitamos que uno tape a otro
+    var lista = esCh ? state.horarios : state.clases;
+    var choque = lista.filter(function (x) {
+      return FDA.normDia(x.dia) === FDA.normDia(datos.dia) &&
+             x.hora_inicio === datos.hora_inicio &&
+             String(x.id) !== String(state.editando);
+    })[0];
+    if (choque) return mostrarErrorModal('Ya hay un evento en ese día y horario. Edítalo o elige otro horario.');
+
+    var res = state.editando != null
+      ? await sb.from(tabla).update(datos).eq('id', state.editando)
+      : await sb.from(tabla).insert(datos);
+
+    if (res.error) {
+      console.error(res.error);
+      return mostrarErrorModal('No se pudo guardar. Intenta de nuevo.');
+    }
+
+    modal.hide();
+    state.editando = null;
+    FDA.toast('Guardado');
+    await recargar();
+  }
+
+  async function eliminar() {
+    if (state.editando == null) return;
+    if (!window.confirm('¿Eliminar este evento?')) return;
+
+    var res = await sb.from(TABLAS[state.tab]).delete().eq('id', state.editando);
+    if (res.error) {
+      console.error(res.error);
+      return mostrarErrorModal('No se pudo eliminar.');
+    }
+    modal.hide();
+    state.editando = null;
+    FDA.toast('Evento eliminado');
+    await recargar();
+  }
+
+  /* ---------------- eventos ---------------- */
+  function alClickCelda(e) {
+    var celda = e.target.closest('.celda.editable');
+    if (!celda) return;
+    abrirModal({ id: celda.getAttribute('data-id'), dia: celda.getAttribute('data-dia'), hora: celda.getAttribute('data-hora') });
+  }
+
+  document.addEventListener('DOMContentLoaded', async function () {
+    var perfil = await window.fdaReady;
+    if (!perfil) return;
+
+    $('nombreUsuario').textContent = perfil.nombre || perfil.email;
+
+    modalEl = $('eventoModal');
+    modal = new bootstrap.Modal(modalEl);
+
+    document.querySelectorAll('#adminTabs [data-bs-toggle="tab"]').forEach(function (btn) {
+      btn.addEventListener('shown.bs.tab', function (e) {
+        state.tab = e.target.getAttribute('data-tab');
+      });
+    });
+
+    $('adminTabContent').addEventListener('click', alClickCelda);
+    $('adminTabContent').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target.classList && e.target.classList.contains('editable')) { e.preventDefault(); alClickCelda(e); }
       }
-
-      html += `
-        <div class="celda ${ev ? 'has-event' : ''}"
-             onclick="abrirEdicion('${ev ? ev.id : null}', '${tabla}')">
-          ${contenido}
-        </div>`;
     });
+
+    $('btnNuevo').addEventListener('click', function () { abrirModal({}); });
+    $('btnGuardar').addEventListener('click', guardar);
+    $('btnEliminar').addEventListener('click', eliminar);
+
+    $('btnReset').addEventListener('click', async function () {
+      if (!window.confirm('Esto borra los cambios y vuelve a los datos de ejemplo. ¿Continuar?')) return;
+      sb.demo.reset();
+      FDA.toast('Datos de ejemplo restaurados');
+      await recargar();
+    });
+
+    await recargar();
   });
-
-  return html;
-}
-
-// ─────────────────────────────────────────────────────────────
-// MODAL — NUEVO
-// ─────────────────────────────────────────────────────────────
-function abrirModalNuevo() {
-  eventoActual = null;
-  tablaActual  = pestañaActiva === 'chambelanes' ? 'horarios' : 'clases_publicas';
-  document.getElementById('modalTitle').textContent = 'Nuevo evento';
-  limpiarModal();
-  ajustarModalSegunPestana();
-  new bootstrap.Modal(document.getElementById('eventoModal')).show();
-}
-
-// ─────────────────────────────────────────────────────────────
-// MODAL — EDITAR
-// ─────────────────────────────────────────────────────────────
-async function abrirEdicion(id, tabla) {
-  if (!id || id === 'null') {
-    tablaActual   = tabla;
-    pestañaActiva = tabla === 'horarios' ? 'chambelanes' : 'clases';
-    abrirModalNuevo();
-    return;
-  }
-
-  tablaActual   = tabla;
-  pestañaActiva = tabla === 'horarios' ? 'chambelanes' : 'clases';
-  eventoActual  = id;
-
-  const { data, error } = await supabaseClient
-    .from(tabla).select('*').eq('id', id).single();
-
-  if (error || !data) { alert('No se pudo cargar el evento'); return; }
-
-  document.getElementById('modalDia').value   = data.dia         || 'Lunes';
-  document.getElementById('modalHora').value  = data.hora_inicio || '1:00';
-  document.getElementById('modalSede').value  = data.sede        || '';
-  document.getElementById('modalNotas').value = data.notas       || '';
-
-  if (tabla === 'horarios') {
-    document.getElementById('modalQuinceanera').value = data.quinceanera     || '';
-    document.getElementById('modalChambelan').value   = data.chambelan_email || '';
-  } else {
-    document.getElementById('modalNombreClase').value = data.nombre_clase || '';
-  }
-
-  document.getElementById('modalTitle').textContent = 'Editar evento';
-  ajustarModalSegunPestana();
-  new bootstrap.Modal(document.getElementById('eventoModal')).show();
-}
-
-// ─────────────────────────────────────────────────────────────
-// GUARDAR
-// ─────────────────────────────────────────────────────────────
-async function guardarEvento() {
-  const dia         = document.getElementById('modalDia').value;
-  const hora_inicio = document.getElementById('modalHora').value;
-  const sede        = document.getElementById('modalSede').value.trim()  || null;
-  const notas       = document.getElementById('modalNotas').value.trim() || null;
-
-  let datos = { dia, hora_inicio, sede, notas };
-
-  if (tablaActual === 'horarios') {
-    datos.quinceanera     = document.getElementById('modalQuinceanera').value.trim();
-    datos.chambelan_email = document.getElementById('modalChambelan').value || null;
-    if (!datos.quinceanera) { alert('El nombre de la quinceañera es obligatorio'); return; }
-  } else {
-    datos.nombre_clase = document.getElementById('modalNombreClase').value.trim();
-    if (!datos.nombre_clase) { alert('El nombre de la clase es obligatorio'); return; }
-  }
-
-  const res = eventoActual
-    ? await supabaseClient.from(tablaActual).update(datos).eq('id', eventoActual)
-    : await supabaseClient.from(tablaActual).insert(datos);
-
-  if (res.error) { console.error(res.error); alert('Error al guardar'); return; }
-
-  bootstrap.Modal.getInstance(document.getElementById('eventoModal'))?.hide();
-  eventoActual = null;
-
-  if (tablaActual === 'horarios') cargarGridChambelanes();
-  else cargarGridClases();
-}
-
-// ─────────────────────────────────────────────────────────────
-// BORRAR
-// ─────────────────────────────────────────────────────────────
-async function borrarEvento(id, tabla) {
-  if (!confirm('¿Eliminar este evento? No se puede deshacer.')) return;
-  const { error } = await supabaseClient.from(tabla).delete().eq('id', id);
-  if (error) { console.error(error); alert('Error al eliminar'); return; }
-  if (tabla === 'horarios') cargarGridChambelanes();
-  else cargarGridClases();
-}
-
-// ─────────────────────────────────────────────────────────────
-// HELPERS MODAL
-// ─────────────────────────────────────────────────────────────
-function ajustarModalSegunPestana() {
-  const esCham = tablaActual === 'horarios';
-  document.getElementById('grupoChambelanes')?.classList.toggle('d-none',  !esCham);
-  document.getElementById('grupoChambelanes2')?.classList.toggle('d-none', !esCham);
-  document.getElementById('grupoClases')?.classList.toggle('d-none',        esCham);
-}
-
-function limpiarModal() {
-  ['modalSede','modalNotas','modalQuinceanera','modalNombreClase'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
-  });
-  document.getElementById('modalDia').value  = 'Lunes';
-  document.getElementById('modalHora').value = '1:00';
-  const sel = document.getElementById('modalChambelan');
-  if (sel) sel.value = '';
-}
-
-// ─────────────────────────────────────────────────────────────
-// LOGOUT
-// ─────────────────────────────────────────────────────────────
-async function logout() {
-  await supabaseClient.auth.signOut();
-  window.location.href = '../../index.html';
-}
+})();

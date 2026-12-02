@@ -2,11 +2,9 @@
 <html lang="es-mx">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="assets/ICON.png">
-  <title>Iniciar Sesión</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../js/supabase.js"></script>
-  <script src="../js/auth.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · Funny Dance</title>
+  <link rel="icon" type="image/png" href="../assets/ICON.png">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -15,33 +13,39 @@
       <div class="avatar-container">
         <div class="avatar-icon">👤</div>
       </div>
-      
-      <h2>Quien Eres ?</h2>
-      
-      <form id="loginForm" onsubmit="event.preventDefault(); login(document.getElementById('email').value, document.getElementById('password').value);">
+
+      <h2>¿Quién eres?</h2>
+
+      <form id="loginForm" novalidate>
         <div class="input-group">
-          <span class="icon">👤</span>
-          <input id="email" type="email" placeholder="Gmail" autocomplete="email" required>
+          <span class="icon">✉️</span>
+          <input id="email" type="email" placeholder="Correo" autocomplete="email" required>
         </div>
-        
+
         <div class="input-group">
           <span class="icon">🔒</span>
-          <input id="password" type="password" placeholder="Conraseña" autocomplete="current-password" required>
+          <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password" required>
         </div>
-        
+
+        <p id="formError" class="form-error" role="alert" hidden></p>
+
         <button type="submit" class="login-btn">Entrar</button>
-        
-        <div class="extra-options">
-          <label class="remember-me">
-            <input type="checkbox"> recuerdame
-          </label>
-          <a href="#" class="forgot-pass">Olvide la Contraseña</a>
-        </div>
       </form>
 
-      <div class="footer-link">
+      <div class="demo-box">
+        <p class="demo-titulo">Modo demostración · toca una cuenta para probar</p>
+        <div id="demoCuentas" class="demo-cuentas"></div>
       </div>
+
+      <p class="footer-link">
+        ¿Sin cuenta? <a href="register.html">Crear cuenta</a> · <a href="../../index.html">Volver al sitio</a>
+      </p>
     </div>
   </div>
+
+  <script src="../js/supabase.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/login.js"></script>
 </body>
 </html>

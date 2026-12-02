@@ -1,38 +1,51 @@
-// js/guard.js
-async function protectPage() {
-  if (!window.supabaseClient) {
-    console.error("supabaseClient no está listo");
-    return;
-  }
+/* =====================================================================
+   guard.js — protege una página: exige sesión y (opcional) un rol.
 
-  const { data: { session } } = await window.supabaseClient.auth.getSession();
+   Uso (en el <head>, después de supabase.js, common.js y auth.js):
+     <script src="../js/guard.js" data-roles="admin,super_chambelan"></script>
 
-  if (!session) {
-    window.location.href = "login.html";
-    return;
-  }
+   Oculta la página hasta verificar. Expone window.fdaReady, una promesa
+   que resuelve con el perfil del usuario (o null si fue redirigido).
+   ===================================================================== */
+(function () {
+  'use strict';
 
-  const rolesRequeridos = document.body.dataset.requiresRol;
-  if (!rolesRequeridos) return;
+  var script = document.currentScript;
+  var roles = ((script && script.getAttribute('data-roles')) || '')
+    .split(',')
+    .map(function (s) { return s.trim(); })
+    .filter(Boolean);
 
-  const { data: perfil, error } = await window.supabaseClient
-    .from('usuarios')
-    .select('rol')
-    .eq('id', session.user.id)
-    .single();
+  document.documentElement.style.visibility = 'hidden';
 
-  if (error || !perfil) {
-    console.error("Guard: no se pudo leer perfil", error);
-    return;
-  }
+  function irALogin() { window.location.replace('login.html'); return null; }
 
-  const rol = perfil.rol.trim().toLowerCase();
-  const permitidos = rolesRequeridos.split(',').map(r => r.trim());
+  window.fdaReady = (async function () {
+    try {
+      if (!window.supabaseClient) {
+        console.error('El cliente de datos no está listo (revisa el orden de los scripts).');
+        return irALogin();
+      }
 
-  if (!permitidos.includes(rol)) {
-    window.location.href = rol === 'chambelan' ? 'mi-horario.html' : 'login.html';
-  }
-}
+      var s = await window.supabaseClient.auth.getSession();
+      if (!s.data || !s.data.session) return irALogin();
 
-// Esperar a que el DOM esté listo antes de correr
-document.addEventListener('DOMContentLoaded', protectPage);
+      var perfil = await obtenerPerfil();
+      if (!perfil) {
+        await window.supabaseClient.auth.signOut();
+        return irALogin();
+      }
+
+      if (roles.length && roles.indexOf(perfil.rol) === -1) {
+        window.location.replace(FDA.rutaPorRol(perfil.rol));
+        return null;
+      }
+
+      document.documentElement.style.visibility = '';
+      return perfil;
+    } catch (e) {
+      console.error('Error en guard:', e);
+      return irALogin();
+    }
+  })();
+})();

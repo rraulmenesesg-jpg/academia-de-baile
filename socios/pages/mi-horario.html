@@ -1,34 +1,43 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-mx">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Horario | Funny Dance</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Mi horario · Funny Dance</title>
+  <link rel="icon" type="image/png" href="../assets/ICON.png">
   <link rel="stylesheet" href="../css/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script src="../js/supabase.js"></script>
-  <script src="../js/guard.js"></script>
+  <script src="../js/common.js"></script>
   <script src="../js/auth.js"></script>
+  <script src="../js/guard.js" data-roles="chambelan,super_chambelan"></script>
 </head>
+<body class="pagina-app">
 
-<body data-requires-rol="chambelan,super_chambelan,admin">
+  <div class="demo-banner">Modo demostración · los datos se guardan solo en este navegador</div>
 
-  <header class="bg-primary text-white text-center py-4">
-    <h1>Mi Horario</h1>
-    <small id="nombre-badge" class="badge bg-info text-dark"></small>
-    <br>
-    <button class="btn btn-outline-light btn-sm mt-2" onclick="logout()">Cerrar Sesión</button>
+  <header class="app-header">
+    <div>
+      <h1>Mi horario</h1>
+      <p id="saludo"></p>
+    </div>
+    <div class="acciones">
+      <button type="button" class="btn-fda btn-fda-outline" onclick="logout()">Cerrar sesión</button>
+    </div>
   </header>
 
-  <div class="container my-4">
-    <div id="horario-container">
-      <p class="text-center text-muted mt-5">Cargando tu horario...</p>
-    </div>
-  </div>
+  <main class="contenedor">
+    <section class="stats">
+      <div class="stat"><b id="statTotal">–</b><span>Ensayos esta semana</span></div>
+      <div class="stat"><b id="statSedes">–</b><span>Sedes</span></div>
+    </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <div id="horario-container"></div>
+
+    <h2 class="titulo-seccion">Mis ensayos</h2>
+    <ul id="lista-eventos" class="lista-eventos"></ul>
+  </main>
+
   <script src="../js/horario-chambelan.js"></script>
-
 </body>
 </html>
