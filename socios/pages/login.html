@@ -1,47 +1,104 @@
 <!DOCTYPE html>
-<html lang="es-mx">
+<html lang="es-MX">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar sesión · Funny Dance</title>
+  <meta name="theme-color" content="#17152b">
+  <title>Acceso de socios | Academia de Baile</title>
   <link rel="icon" type="image/png" href="../assets/ICON.png">
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/login.css">
 </head>
-<body>
-  <div class="background-radial">
-    <div class="login-card">
-      <div class="avatar-container">
-        <div class="avatar-icon">👤</div>
-      </div>
+<body class="login-page">
+  <main class="background-radial">
+    <div class="login-layout">
+      <section class="login-showcase" aria-label="Academia de Baile">
+        <a class="login-brand" href="../../index.html" aria-label="Volver al inicio de Academia de Baile">
+          <span class="login-brand-mark" aria-hidden="true">✳</span>
+          <span>ACADEMIA <b>DE BAILE</b></span>
+        </a>
 
-      <h2>¿Quién eres?</h2>
-
-      <form id="loginForm" novalidate>
-        <div class="input-group">
-          <span class="icon">✉️</span>
-          <input id="email" type="email" placeholder="Correo" autocomplete="email" required>
+        <div class="showcase-copy">
+          <span class="showcase-kicker"><i></i> ACCESO PARA SOCIOS</span>
+          <h1>El ritmo<br>también se<br><em>construye</em><br>en equipo.</h1>
+          <p>Entra a tu espacio de la academia y mantente al día con tus horarios, ensayos y actividades.</p>
+          <div class="showcase-tags" aria-label="Actividades de la academia">
+            <span>APRENDE</span>
+            <span>CREA</span>
+            <span>DISFRUTA</span>
+          </div>
         </div>
 
-        <div class="input-group">
-          <span class="icon">🔒</span>
-          <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+        <div class="showcase-art" aria-hidden="true">
+          <div class="showcase-orbit orbit-a"></div>
+          <div class="showcase-orbit orbit-b"></div>
+          <div class="showcase-orbit orbit-c"></div>
+          <div class="showcase-star star-a">✳</div>
+          <div class="showcase-star star-b">✦</div>
+          <div class="showcase-disc"><span>MOVE<br>WITH<br>RHYTHM</span></div>
+          <div class="showcase-caption">TU ESPACIO · TU MOVIMIENTO</div>
         </div>
 
-        <p id="formError" class="form-error" role="alert" hidden></p>
+        <p class="showcase-footnote">ACADEMIA DE BAILE <span>·</span> COMUNIDAD EN MOVIMIENTO</p>
+      </section>
 
-        <button type="submit" class="login-btn">Entrar</button>
-      </form>
+      <section class="login-panel" aria-labelledby="loginTitle">
+        <div class="login-card">
+          <div class="login-card-top">
+            <span class="login-overline">ÁREA DE SOCIOS</span>
+            <span class="login-symbol" aria-hidden="true">↗</span>
+          </div>
 
-      <div class="demo-box">
-        <p class="demo-titulo">Modo demostración · toca una cuenta para probar</p>
-        <div id="demoCuentas" class="demo-cuentas"></div>
-      </div>
+          <div class="login-heading">
+            <div class="avatar-container" aria-hidden="true"><span class="avatar-icon">✳</span></div>
+            <h2 id="loginTitle">Qué bueno tenerte aquí.</h2>
+            <p>Ingresa tus datos para continuar.</p>
+          </div>
 
-      <p class="footer-link">
-        ¿Sin cuenta? <a href="register.html">Crear cuenta</a> · <a href="../../index.html">Volver al sitio</a>
-      </p>
+          <form id="loginForm" novalidate>
+            <div class="input-group">
+              <label class="login-label" for="email">Correo electrónico</label>
+              <div class="login-input-wrap">
+                <span class="icon" aria-hidden="true">✉</span>
+                <input id="email" name="email" type="email" placeholder="tu@correo.com"
+                  autocomplete="email" autocapitalize="none" spellcheck="false"
+                  aria-describedby="formError" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="login-label" for="password">Contraseña</label>
+              <div class="login-input-wrap">
+                <span class="icon" aria-hidden="true">⌑</span>
+                <input id="password" name="password" type="password" placeholder="Escribe tu contraseña"
+                  autocomplete="current-password" aria-describedby="formError" required>
+              </div>
+            </div>
+
+            <p id="formError" class="form-error" role="alert" aria-live="polite" hidden></p>
+            <button type="submit" class="login-btn">
+              <span>Entrar a mi espacio</span><span class="login-btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="demo-box">
+            <div class="demo-heading">
+              <span class="demo-indicator" aria-hidden="true"></span>
+              <p class="demo-titulo">CUENTAS DE DEMOSTRACIÓN</p>
+            </div>
+            <p class="demo-description">Selecciona una cuenta para completar los campos de acceso.</p>
+            <div id="demoCuentas" class="demo-cuentas"></div>
+          </div>
+
+          <div class="login-footer">
+            <p class="footer-link">¿No tienes cuenta? <a href="register.html">Solicita tu registro</a></p>
+            <a class="back-to-site" href="../../index.html">← Volver al sitio público</a>
+          </div>
+        </div>
+        <p class="login-panel-note">ACCESO PRIVADO <span>·</span> ACADEMIA DE BAILE</p>
+      </section>
     </div>
-  </div>
+  </main>
 
   <script src="../js/supabase.js"></script>
   <script src="../js/common.js"></script>
