@@ -1,220 +1,166 @@
 <!DOCTYPE html>
-    <html lang="en-mx">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-        <title>ACADEMIA DE BAILE</title>
-        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-        <script src="socios/js/supabase.js"></script>           <!-- ← cambia a "../js/supabase.js" o "socios/js/supabase.js" si hace falta -->
-        <script src="socios/js/clases-publico.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="css/estilos_index.css">
-        <link rel="stylesheet" href="css/estlios_clases.css">
-        <link rel="icon" type="image/png" href="assets/img/logo_meta/FN LOJO.jpeg">
-    </head>
-    <body>
-
-        <nav class="navbar navbar-expand-lg navbar-dark navbar-azul">
-            <div class="container-fluid">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta los horarios públicos, las sedes y la información general de las clases de la Academia de Baile.">
+    <meta name="theme-color" content="#17152b">
+    <title>Clases y horarios | Academia de Baile</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="socios/js/supabase.js"></script>
+    <script src="socios/js/clases-publico.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos_index.css">
+    <link rel="stylesheet" href="css/estlios_clases.css">
+    <link rel="icon" href="https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public/main/academia-baile/icons/danebe-icon.ico">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-azul">
+        <div class="container">
+            <a class="navbar-brand textheader" href="index.html">ACADEMIA <span>DE BAILE</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
-                </button>
-                <p class="textheader">ACADEMIA DE BAILE</p>
-                <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-                <ul class="navbar-nav text-uppercase" style="font-size: 0.85rem; font-weight: 600;">
-                    <li class="nav-item">
-                    <a  class="nav-link" href="index.html">Inicio</a>
-                    </li>
-                    <li class="nav-item">
-                    <a class="nav-link active" class="nav-link" href="clases.html">clases</a>
-                    </li>
-                    <li class="nav-item">
-                    <a class="nav-link" href="Nuestro_Trabajo.html">Nuestro Trabajo</a>
-                    </li>
-                    <li class="nav-item">
-                    <a class="nav-link" href="Servicios_danza.html">Servicios de danza</a>
-                    </li>
-                    <li class="nav-item">
-                    <a class="nav-link" href="socios/pages/login.html">horarios</a>
-                    </li>      
-                </ul> 
-                </div>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="clases.html">Clases y horarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Nuestro_Trabajo.html">Nuestro trabajo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Servicios_danza.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-socios" href="socios/pages/login.html">Acceso socios</a></li>
+                </ul>
             </div>
-        </nav>
-
-<div class="horario" >
-    <!-- Fila 1: Encabezados -->
-    <div class="celda" onclick="scrollToSede('sede-info')">Mas sobre las clases</div>              <!-- esquina superior izquierda -->
-    <div class="dia">Lunes</div>
-    <div class="dia">Martes</div>
-    <div class="dia">Miércoles</div>
-    <div class="dia">Jueves</div>
-    <div class="dia">Viernes</div>
-
-    <!-- Fila 2: Horario 1:00 - 2:30 -->
-    <div class="hora">1:00 - 2:30</div>
-    <div class="celda" id="lunes_1300"></div>
-    <div class="celda" id="martes_1300"></div>
-    <div class="celda" id="miercoles_1300"></div>
-    <div class="celda" id="jueves_1300"></div>
-    <div class="celda" id="viernes_1300"></div>
-
-    <!-- Fila 3: Horario 2:30 - 4:00 -->
-    <div class="hora">2:30 - 4:00</div>
-    <div class="celda" id="lunes_1430"></div>
-    <div class="celda" id="martes_1430"></div>
-    <div class="celda" id="miercoles_1430"></div>
-    <div class="celda" id="jueves_1430"></div>
-    <div class="celda" id="viernes_1430"></div>
-
-    <!-- Fila 4: Horario 4:00 - 5:30 -->
-    <div class="hora">4:00 - 5:30</div>
-    <div class="celda" id="lunes_1600" onclick="scrollToSede('sede-axa')">F.D. kits</div>
-    <div class="celda" id="martes_1600" onclick="scrollToSede('sede-sma')">F.D. sede Santa Maria</div>
-    <div class="celda" id="miercoles_1600" onclick="scrollToSede('sede-axa')">F.D. kits</div>
-    <div class="celda" id="jueves_1600" onclick="scrollToSede('sede-sma')">F.D. sede Santa Maria</div>
-    <div class="celda" id="viernes_1600" onclick="scrollToSede('sede-axa')">F.D. kits</div>
-
-    <!-- Fila 5: Horario 5:30 - 7:00 -->
-    <div class="hora">5:30 - 7:00</div>
-    <div class="celda" id="lunes_1730" onclick="scrollToSede('sede-axa')">F.D. sede Axapusco</div>
-    <div class="celda" id="martes_1730" onclick="scrollToSede('sede-otm')">F.D. sede Otumba</div>
-    <div class="celda" id="miercoles_1730" onclick="scrollToSede('sede-axa')">F.D. sede Axapusco</div>
-    <div class="celda" id="jueves_1730" onclick="scrollToSede('sede-otm')">F.D. sede Otumba</div>
-    <div class="celda" id="viernes_1730" onclick="scrollToSede('sede-axa')">F.D. sede Axapusco</div>
-
-    <!-- Fila 6: Horario 7:00 - 8:30 -->
-    <div class="hora">7:00 - 8:30</div>
-    <div class="celda" id="lunes_1900"></div>
-    <div class="celda" id="martes_1900"></div>
-    <div class="celda" id="miercoles_1900"></div>
-    <div class="celda" id="jueves_1900"></div>
-    <div class="celda" id="viernes_1900"></div>
-
-    <!-- Fila 7: Horario 8:30 - 9:30 -->
-    <div class="hora">8:30 - 9:30</div>
-    <div class="celda" id="lunes_2030"></div>
-    <div class="celda" id="martes_2030"></div>
-    <div class="celda" id="miercoles_2030"></div>
-    <div class="celda" id="jueves_2030"></div>
-    <div class="celda" id="viernes_2030"></div>
-</div>
-
-<div id="sedes">
-    <h3 class="div-sedes">ver las sedes</h3>
-    <nav class="sedes-nav" id="sedes-nav">
-        <button onclick="scrollToSede('sede-axa')" class="active">sede principal</button>
-        <button onclick="scrollToSede('sede-sma')">sede secundaria</button>
-        <button onclick="scrollToSede('sede-otm')">ultima sede </button>
-        <button onclick="scrollToSede('sede-info')">Mas sobre las clases</button>
+        </div>
     </nav>
 
-    <div class="sedes-container">
-        <section id="sede-axa" class="sede-card">
-            <div class="sede-header">
-                <h1>SEDE PRINSIPAL</h1>
-                <p>UBICACION</p>
-            </div>
-            <div class="sede-body">
-                <div class="map-placeholder"></div>
-            </div>
-        </section>
-
-        <section id="sede-sma" class="sede-card">
-            <div class="sede-header">
-                <h1>SEDE SECUNDARIA</h1>
-                <p>UBICACION</p>
-            </div>
-            <div class="sede-body">
-                <div class="map-placeholder"></div>
+    <main class="schedule-page">
+        <section class="schedule-intro">
+            <div class="container schedule-intro-inner">
+                <span class="section-kicker">ORGANIZA TU SEMANA</span>
+                <h1>Encuentra tu espacio<br><em>para bailar.</em></h1>
+                <p>Revisa la programación por día y horario. Selecciona una sede para consultar su información y conocer las características de las clases.</p>
+                <a class="schedule-jump" href="#horarios">Ir a los horarios <span aria-hidden="true">↓</span></a>
             </div>
         </section>
 
-        <section id="sede-otm" class="sede-card">
-            <div class="sede-header">
-                <h1>ULTIMA SEDE</h1>
-                <p>UBICACION</p>
+        <section class="schedule-content container" id="horarios">
+            <div class="schedule-title">
+                <div><span class="section-kicker">PROGRAMACIÓN</span><h2>Horarios de clases</h2></div>
+                <p>Desliza horizontalmente para consultar todos los días en pantallas pequeñas.</p>
             </div>
-            <div class="sede-body">
-                <!-- contenido similar -->
-                <div class="map-placeholder"></div>
+            <div class="schedule-scroll" role="region" aria-label="Tabla de horarios de lunes a viernes" tabindex="0">
+                <div class="horario">
+                    <div class="celda schedule-corner" onclick="scrollToSede('sede-info')">Más sobre las clases</div>
+                    <div class="dia">Lunes</div>
+                    <div class="dia">Martes</div>
+                    <div class="dia">Miércoles</div>
+                    <div class="dia">Jueves</div>
+                    <div class="dia">Viernes</div>
+
+                    <div class="hora">1:00 - 2:30</div>
+                    <div class="celda" id="lunes_1300"></div>
+                    <div class="celda" id="martes_1300"></div>
+                    <div class="celda" id="miercoles_1300"></div>
+                    <div class="celda" id="jueves_1300"></div>
+                    <div class="celda" id="viernes_1300"></div>
+
+                    <div class="hora">2:30 - 4:00</div>
+                    <div class="celda" id="lunes_1430"></div>
+                    <div class="celda" id="martes_1430"></div>
+                    <div class="celda" id="miercoles_1430"></div>
+                    <div class="celda" id="jueves_1430"></div>
+                    <div class="celda" id="viernes_1430"></div>
+
+                    <div class="hora">4:00 - 5:30</div>
+                    <div class="celda" id="lunes_1600" onclick="scrollToSede('sede-axa')">F.D. kits</div>
+                    <div class="celda" id="martes_1600" onclick="scrollToSede('sede-sma')">F.D. sede Santa Maria</div>
+                    <div class="celda" id="miercoles_1600" onclick="scrollToSede('sede-axa')">F.D. kits</div>
+                    <div class="celda" id="jueves_1600" onclick="scrollToSede('sede-sma')">F.D. sede Santa Maria</div>
+                    <div class="celda" id="viernes_1600" onclick="scrollToSede('sede-axa')">F.D. kits</div>
+
+                    <div class="hora">5:30 - 7:00</div>
+                    <div class="celda" id="lunes_1730" onclick="scrollToSede('sede-axa')">F.D. sede Axapusco</div>
+                    <div class="celda" id="martes_1730" onclick="scrollToSede('sede-otm')">F.D. sede Otumba</div>
+                    <div class="celda" id="miercoles_1730" onclick="scrollToSede('sede-axa')">F.D. sede Axapusco</div>
+                    <div class="celda" id="jueves_1730" onclick="scrollToSede('sede-otm')">F.D. sede Otumba</div>
+                    <div class="celda" id="viernes_1730" onclick="scrollToSede('sede-axa')">F.D. sede Axapusco</div>
+
+                    <div class="hora">7:00 - 8:30</div>
+                    <div class="celda" id="lunes_1900"></div>
+                    <div class="celda" id="martes_1900"></div>
+                    <div class="celda" id="miercoles_1900"></div>
+                    <div class="celda" id="jueves_1900"></div>
+                    <div class="celda" id="viernes_1900"></div>
+
+                    <div class="hora">8:30 - 9:30</div>
+                    <div class="celda" id="lunes_2030"></div>
+                    <div class="celda" id="martes_2030"></div>
+                    <div class="celda" id="miercoles_2030"></div>
+                    <div class="celda" id="jueves_2030"></div>
+                    <div class="celda" id="viernes_2030"></div>
+                </div>
             </div>
+            <div class="schedule-hint"><span aria-hidden="true">ⓘ</span> La programación se actualiza desde el panel correspondiente. Verifica la disponibilidad antes de asistir.</div>
         </section>
 
-        <section id="sede-info" class="sede-card">
-            <div class="sede-header">
-                <h1>Mas Sobre las Clases</h1>
-            </div>
-            <div class="sede-body">
-
-                <div class="caracteristica-card">
-                    <div class="caracteristica-icono">💵</div>
-                    <h3>costos</h3>
-                    <p>los costos de las clases son variados cuando hay maestros invitados:
-                        <br>clase kits: 30 MXN
-                        <br>clase intermedio: 35 MXN
-                        <br>clase maestro invitado: +40 MXN
-                    </p>
+        <section class="locations-section" id="sedes">
+            <div class="container">
+                <div class="schedule-title locations-title">
+                    <div><span class="section-kicker">DÓNDE ENCONTRARNOS</span><h2>Conoce las sedes</h2></div>
+                    <p>Selecciona una sede desde la programación o usa los accesos rápidos.</p>
                 </div>
-                <div class="caracteristica-card">
-                    <div class="caracteristica-icono">👶</div>
-                    <h3>clases para kits</h3>
-                    <p>las clases para kits solo se dan en la sede , la edad para entarae es:
-                    <br>rango +5 á 13 años
-                    </p>
-                </div>
+                <nav class="sedes-nav" id="sedes-nav" aria-label="Navegación de sedes">
+                    <button type="button" onclick="scrollToSede('sede-axa')" class="active">Axapusco</button>
+                    <button type="button" onclick="scrollToSede('sede-sma')">Santa María</button>
+                    <button type="button" onclick="scrollToSede('sede-otm')">Otumba</button>
+                    <button type="button" onclick="scrollToSede('sede-info')">Información de clases</button>
+                </nav>
 
-                <div class="caracteristica-card">
-                    <div class="caracteristica-icono">🫡</div>
-                    <h3>clase Lvl basica</h3>
-                    <p>Estas clases son ideales para principientes.</p>
-                </div>
+                <div class="sedes-container">
+                    <section id="sede-axa" class="sede-card">
+                        <div class="sede-header"><span>SEDE 01</span><h3>Sede principal · Axapusco</h3><p>Consulta la programación vinculada con esta sede.</p></div>
+                        <div class="sede-body"><div class="map-placeholder"><span aria-hidden="true">⌖</span><strong>Ubicación de Axapusco</strong><small>Solicita a la academia la dirección exacta antes de tu visita.</small></div></div>
+                    </section>
+                    <section id="sede-sma" class="sede-card">
+                        <div class="sede-header"><span>SEDE 02</span><h3>Sede Santa María</h3><p>Revisa los horarios y confirma la disponibilidad.</p></div>
+                        <div class="sede-body"><div class="map-placeholder"><span aria-hidden="true">⌖</span><strong>Ubicación de Santa María</strong><small>Solicita a la academia la dirección exacta antes de tu visita.</small></div></div>
+                    </section>
+                    <section id="sede-otm" class="sede-card">
+                        <div class="sede-header"><span>SEDE 03</span><h3>Sede Otumba</h3><p>Consulta qué clases están programadas en esta sede.</p></div>
+                        <div class="sede-body"><div class="map-placeholder"><span aria-hidden="true">⌖</span><strong>Ubicación de Otumba</strong><small>Solicita a la academia la dirección exacta antes de tu visita.</small></div></div>
+                    </section>
 
-                <div class="caracteristica-card">
-                    <div class="caracteristica-icono">😎</div>
-                    <h3>clase Lvl intermedio</h3>
-                    <p>Clase mas de rutina, perfecta si ya tines un recorido en el mundo de la danza y buscas mejora mas.</p>
-                </div>
-
-                <div class="caracteristica-card">
-                    <div class="caracteristica-icono">😄</div>
-                    <h3>Clases de Rutina</h3>
-                    <p> Clases perfecta para ir a mover el cuerpo y entrenar, Estas clases normalmete se consentra en los dias entre semana excluyendo viernes.</p>
-                </div>
-
-                <div class="caracteristica-card">
-                    <div class="caracteristica-icono">🤑</div>
-                    <h3>Clases de Montaje</h3>
-                    <p>Estas clases son para aquellos bailarines que quieran formar parte de la academia, son clases que normalmente se montan corigrafia para eventos sociales bormalmente se hacen los dias viernes.</p>
+                    <section id="sede-info" class="sede-card sede-info-card">
+                        <div class="sede-header"><span>ANTES DE COMENZAR</span><h3>Más sobre las clases</h3><p>Información general para elegir el grupo que se adapta a ti.</p></div>
+                        <div class="sede-body">
+                            <div class="caracteristicas-container">
+                                <article class="caracteristica-card"><div class="caracteristica-icono" aria-hidden="true">＄</div><h4>Costos de referencia</h4><p>Clases para kits: <strong>$30 MXN</strong>.<br>Clase intermedia: <strong>$35 MXN</strong>.<br>Maestro invitado: <strong>+$40 MXN</strong>.</p><small>Los costos pueden variar cuando hay maestros invitados.</small></article>
+                                <article class="caracteristica-card"><div class="caracteristica-icono" aria-hidden="true">✿</div><h4>Clases para kits</h4><p>Grupo dirigido a niñas, niños y jóvenes de <strong>5 a 13 años</strong>, de acuerdo con la información actual de la academia.</p></article>
+                                <article class="caracteristica-card"><div class="caracteristica-icono" aria-hidden="true">01</div><h4>Nivel básico</h4><p>Para quienes comienzan. Permite trabajar los fundamentos, la coordinación y la confianza al bailar.</p></article>
+                                <article class="caracteristica-card"><div class="caracteristica-icono" aria-hidden="true">02</div><h4>Nivel intermedio</h4><p>Para personas que ya tienen experiencia y buscan continuar desarrollando su técnica y sus rutinas.</p></article>
+                                <article class="caracteristica-card"><div class="caracteristica-icono" aria-hidden="true">↗</div><h4>Clases de rutina</h4><p>Sesiones enfocadas en practicar secuencias, mantenerse en movimiento y entrenar en grupo.</p></article>
+                                <article class="caracteristica-card"><div class="caracteristica-icono" aria-hidden="true">✦</div><h4>Clases de montaje</h4><p>Sesiones para preparar coreografías y formar parte de montajes para eventos sociales.</p><small>La programación habitual indicada por la academia es los viernes.</small></article>
+                            </div>
+                        </div>
+                    </section>
                 </div>
             </div>
         </section>
-    </div>
-</div>
+    </main>
+
     <footer class="site-footer">
-        <div class="footer-bottom">
-            <div class="site-info">
-                <h3>ACADEMIA DE BAILE</h3>
-                <img src="" alt="logo de la adademia " height="100" width="100" >
+        <div class="container footer-inner">
+            <div class="footer-brand"><span>ACADEMIA DE BAILE</span><p>Aprende. Crea. Disfruta.</p></div>
+            <div class="footer-links">
+                <a href="index.html">Inicio</a><a href="Nuestro_Trabajo.html">Nuestro trabajo</a>
+                <a href="Servicios_danza.html">Servicios</a><a href="socios/pages/login.html">Acceso socios</a>
             </div>
-            <div class="contact-info">
-                <div class="info-group">
-                    <h4>Ubicación</h4>
-                    <p>Calle de ejemplo, 123</p>
-                    <p>Nueva York, NY 12345</p>
-                </div>
-                <div class="info-group">
-                    <h4>Contacto</h4>
-                    <p>correo@ejemplo.com</p>
-                    <p>(555) 555-5555</p>
-                </div>
-            </div>
+            <p class="footer-copy">© 2026 Academia de Baile. Todos los derechos reservados.</p>
         </div>
     </footer>
 
-    </body>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="js/scrips.js"></script>
-
-    </html>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scrips.js"></script>
+</body>
+</html>

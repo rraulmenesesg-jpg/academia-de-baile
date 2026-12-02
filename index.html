@@ -1,86 +1,126 @@
 <!DOCTYPE html>
-<html lang="en-mx">
+<html lang="es-MX">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Academia de Baile </title>
+    <meta name="description" content="Conoce la Academia de Baile: clases, formación, montajes coreográficos y servicios para tus eventos.">
+    <meta name="theme-color" content="#17152b">
+    <title>Academia de Baile | Aprende, crea y baila</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <link rel="stylesheet" href="css/estilos_index.css">
-
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public/main/academia-baile/icons/danebe-icon.ico">
-
+    <link rel="icon" href="https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public/main/academia-baile/icons/danebe-icon.ico">
 </head>
 <body>
-
     <nav class="navbar navbar-expand-lg navbar-dark navbar-azul">
-        <div class="container-fluid">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <img src="https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public/main/academia-baile/icons/danebe-icon.ico">
+        <div class="container">
+            <a class="navbar-brand textheader" href="index.html">ACADEMIA <span>DE BAILE</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
             </button>
-            <P class="textheader">ACADEMIA DE BAILE</P>
-            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-            <ul class="navbar-nav text-uppercase" style="font-size: 0.85rem; font-weight: 600;">
-                <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
-                </li>
-                <li class="nav-item">
-                <a class="nav-link" href="clases.html">clases</a>
-                </li>
-                <li class="nav-item">
-                <a class="nav-link" href="Nuestro_Trabajo.html">Nuestro Trabajo</a>
-                </li>
-                <li class="nav-item">
-                <a class="nav-link" href="Servicios_danza.html">Servicios de danza</a>
-                </li>
-                <li class="nav-item">
-                <a class="nav-link" href="socios/pages/login.html"><img src="https://raw.githubusercontent.com/rraulmenesesg-jpg/repo-img-public/main/academia-baile/inicio%20secion.png"class="log-icono"></a>
-                </li>      
-            </ul> 
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="clases.html">Clases y horarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Nuestro_Trabajo.html">Nuestro trabajo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Servicios_danza.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-socios" href="socios/pages/login.html">Acceso socios</a></li>
+                </ul>
             </div>
         </div>
     </nav>
 
-    <header>
-        <div class="container">
-        <h1 class="principal">ACADEMIA DE<br>BAILE</h1>
-        <p class="lead"></p>
-        </div>
-    </header>
-
-    <footer class="site-footer">
-        <div class="social-section">
-            <h2>Síguenos en las redes sociales</h2>
-            <div class="social-image-grid">
-                
-            </div>
-            <button class="social-btn">REDES SOCIALES</button>
-        </div>
-
-    <footer class="site-footer">
-        <div class="footer-bottom">
-            <div class="site-info">
-                <h3>ACADEMIA DE BAILE</h3>
-                <img src="" alt="logo de la academia" height="100" width="100">
-            </div>
-            <div class="contact-info">
-                <div class="info-group">
-                    <h4>Ubicación</h4>
-                    <p>Calle de ejemplo, 123</p>
-                    <p>Nueva York, NY 12345</p>
+    <main>
+        <section class="hero-home">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow"><span class="eyebrow-dot"></span> Ritmo · energía · expresión</span>
+                    <h1 class="principal">El movimiento<br>también es <em>tu historia.</em></h1>
+                    <p class="hero-description">Aprende, practica y disfruta el baile en un espacio para desarrollar tu estilo, mejorar tu técnica y compartir tu pasión por la danza.</p>
+                    <div class="hero-actions">
+                        <a class="btn-main" href="clases.html">Conoce las clases <span aria-hidden="true">↗</span></a>
+                        <a class="btn-secondary" href="Servicios_danza.html">Ver servicios</a>
+                    </div>
+                    <div class="hero-note"><span aria-hidden="true">✦</span> Da tu primer paso. El ritmo viene después.</div>
                 </div>
-                <div class="info-group">
-                    <h4>Contacto</h4>
-                    <p>correo@ejemplo.com</p>
-                    <p>(555) 555-5555</p>
+                <div class="hero-art" aria-label="Composición gráfica inspirada en el movimiento de la danza" role="img">
+                    <div class="art-ring ring-one"></div>
+                    <div class="art-ring ring-two"></div>
+                    <div class="art-spark spark-one">✳</div>
+                    <div class="art-spark spark-two">✦</div>
+                    <div class="art-label label-top">ENCUENTRA TU RITMO</div>
+                    <div class="art-card">
+                        <span class="art-card-kicker">ACADEMIA DE BAILE</span>
+                        <strong>Muévete<br>con intención.</strong>
+                        <div class="art-card-line"></div>
+                        <span class="art-card-foot">APRENDE · CREA · DISFRUTA</span>
+                    </div>
+                    <div class="art-label label-bottom">LA DANZA NOS CONECTA</div>
                 </div>
             </div>
+            <div class="hero-bottom-line"><span>01 / FORMACIÓN</span><span>02 / COREOGRAFÍA</span><span>03 / EXPERIENCIAS</span></div>
+        </section>
+
+        <section class="home-section" id="explora">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-kicker">EXPLORA LA ACADEMIA</span>
+                    <h2>Hay muchas formas de <em>vivir el baile.</em></h2>
+                    <p>Encuentra la actividad que se adapta a lo que buscas y conoce cómo participar.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card feature-violet">
+                        <div class="feature-icon" aria-hidden="true">✳</div>
+                        <span class="feature-number">01</span>
+                        <h3>Clases para kits</h3>
+                        <p>Un espacio para niñas, niños y jóvenes que quieren comenzar a descubrir el movimiento y aprender en grupo.</p>
+                        <a href="clases.html#sede-info">Conoce más <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="feature-card feature-coral">
+                        <div class="feature-icon" aria-hidden="true">↗</div>
+                        <span class="feature-number">02</span>
+                        <h3>Formación por niveles</h3>
+                        <p>Clases básicas e intermedias para desarrollar coordinación, técnica, memoria coreográfica y confianza.</p>
+                        <a href="clases.html#sede-info">Ver información <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="feature-card feature-lime">
+                        <div class="feature-icon" aria-hidden="true">✦</div>
+                        <span class="feature-number">03</span>
+                        <h3>Montajes y eventos</h3>
+                        <p>Ideas de coreografía para celebraciones, presentaciones y experiencias especiales.</p>
+                        <a href="Servicios_danza.html">Explorar servicios <span aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-cta">
+            <div class="container home-cta-inner">
+                <div>
+                    <span class="section-kicker">TU SIGUIENTE PASO</span>
+                    <h2>Elige un horario.<br><em>Nos vemos en la pista.</em></h2>
+                    <p>Consulta la programación, conoce las sedes y revisa los detalles de las clases.</p>
+                </div>
+                <a class="btn-light-outline" href="clases.html">Consultar clases <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span>ACADEMIA DE BAILE</span>
+                <p>Aprende. Crea. Disfruta.</p>
+            </div>
+            <div class="footer-links">
+                <a href="clases.html">Clases y horarios</a>
+                <a href="Nuestro_Trabajo.html">Nuestro trabajo</a>
+                <a href="Servicios_danza.html">Servicios</a>
+                <a href="socios/pages/login.html">Acceso socios</a>
+            </div>
+            <p class="footer-copy">© <span id="year">2026</span> Academia de Baile. Todos los derechos reservados.</p>
         </div>
     </footer>
-
-</body>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
+</body>
 </html>
