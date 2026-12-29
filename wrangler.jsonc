@@ -1,0 +1,10 @@
+{
+  "name": "academia-de-baile",
+  "compatibility_date": "2026-12-29",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist"
+  }
+}
