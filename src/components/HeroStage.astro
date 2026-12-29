@@ -1,0 +1,51 @@
+<section class="cb-welcome" aria-labelledby="cb-welcome-title">
+  <div class="cb-welcome-matte">
+    <span class="cb-welcome-label">Ritmo · Expresión</span>
+    <div class="cb-hero-stage" data-cb-stage aria-label="Escenario gráfico de estudio coreográfico">
+      <svg class="cb-stage-svg" viewBox="0 0 240 420" fill="none" aria-hidden="true">
+        <line x1="120" y1="24" x2="120" y2="396" stroke="#43516d" stroke-width="1" stroke-dasharray="4 6" />
+        <line x1="24" y1="210" x2="216" y2="210" stroke="#43516d" stroke-width="1" />
+        <g class="cb-stage-orbit">
+          <circle cx="120" cy="210" r="84" stroke="#acbaff" stroke-width="1.2" />
+          <circle cx="120" cy="126" r="4" fill="#fbfcff" />
+        </g>
+        <g class="cb-stage-orbit-rev">
+          <ellipse cx="120" cy="210" rx="58" ry="118" stroke="#647be8" stroke-width="1.2" />
+          <circle cx="178" cy="210" r="4" fill="#bac7ff" />
+        </g>
+        <rect x="78" y="168" width="84" height="84" stroke="#fbfcff" stroke-width="1.2" transform="rotate(45 120 210)" />
+      </svg>
+      <span class="cb-stage-caption">01 / PISTA<br />EN MOVIMIENTO</span>
+      <button type="button" class="cb-film-toggle" data-cb-stage-toggle aria-label="Pausar animación de escena" aria-pressed="true"></button>
+    </div>
+    <span class="cb-welcome-label">Formación · Escena</span>
+  </div>
+  <h1 class="cb-title" id="cb-welcome-title">El movimiento también es tu historia.</h1>
+</section>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const stage = document.querySelector('[data-cb-stage]');
+    const toggle = document.querySelector('[data-cb-stage-toggle]') as HTMLButtonElement | null;
+    if (!stage || !toggle) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      if (reduce.matches) {
+        stage.classList.add('is-paused');
+        toggle.hidden = true;
+      } else {
+        toggle.hidden = false;
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      const paused = stage.classList.toggle('is-paused');
+      toggle.setAttribute('aria-pressed', String(!paused));
+      toggle.setAttribute('aria-label', paused ? 'Reanudar animación de escena' : 'Pausar animación de escena');
+    });
+
+    reduce.addEventListener('change', sync);
+    sync();
+  });
+</script>

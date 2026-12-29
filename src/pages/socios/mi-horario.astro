@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MemberSchedule from '../../islands/MemberSchedule.tsx';
+import '../../styles/socios.css';
+---
+
+<BaseLayout
+  title="Mi horario | Academia de Baile"
+  bodyClass="cb-body pagina-app"
+  isPublic={false}
+>
+  <MemberSchedule client:load />
+</BaseLayout>

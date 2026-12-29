@@ -1,0 +1,147 @@
+/* ==========================================================================
+   SERVICIOS DE DANZA — Academia de Baile
+   ========================================================================== */
+
+.services-page {
+  background: var(--c-bg);
+}
+
+.service-band {
+  padding: clamp(64px, 8vw, 110px) var(--cb-gutter);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.service-band-alt {
+  background: var(--c-fill);
+}
+
+.service-ledger {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.service-ledger-head {
+  position: sticky;
+  top: 96px;
+}
+
+.service-num {
+  display: block;
+  margin-bottom: 12px;
+  font: 700 12px / 1 var(--font-display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.service-ledger-head h2 {
+  font: 700 clamp(2.1rem, 4vw, 3.6rem) / .92 var(--font-display);
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+}
+
+.service-ledger-head h2 em {
+  display: block;
+  font: italic 400 1.05em / .92 var(--font-serif);
+  text-transform: none;
+  letter-spacing: -.03em;
+  color: var(--c-accent);
+}
+
+.service-ledger-head p {
+  margin-top: 16px;
+  max-width: 38ch;
+  color: var(--c-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.service-rows {
+  border-top: 1px solid var(--c-line);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.service-row-index {
+  font: 700 12px / 1.4 var(--font-display);
+  letter-spacing: .1em;
+  color: var(--c-muted);
+}
+
+.service-row h3 {
+  font: 700 clamp(1.25rem, 2vw, 1.6rem) / 1.08 var(--font-display);
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.service-row p {
+  color: var(--c-muted);
+  font-size: 15px;
+  line-height: 1.48;
+  max-width: 52ch;
+}
+
+.service-callout {
+  background: var(--c-accent-paper);
+  color: var(--c-ink);
+  padding: clamp(64px, 8vw, 108px) var(--cb-gutter);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.service-callout-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.service-callout h2 {
+  margin-top: 10px;
+  max-width: 16ch;
+  font: 700 clamp(2rem, 4.4vw, 3.8rem) / .9 var(--font-display);
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+}
+
+.service-callout h2 em {
+  font: italic 400 1.05em / .92 var(--font-serif);
+  text-transform: none;
+  color: var(--c-accent);
+}
+
+.service-callout p {
+  margin-top: 16px;
+  max-width: 60ch;
+  color: var(--c-ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 899px) {
+  .service-ledger {
+    grid-template-columns: 1fr;
+  }
+  .service-ledger-head {
+    position: static;
+  }
+  .service-callout-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 599px) {
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

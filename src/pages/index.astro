@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import HeroStage from '../components/HeroStage.astro';
+import IdentityPlate from '../components/IdentityPlate.astro';
+import DisciplineIndex from '../islands/DisciplineIndex.tsx';
+import FeaturedShowcase from '../components/FeaturedShowcase.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import NarrowCta from '../components/NarrowCta.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Academia de Baile | Aprende, crea y baila"
+  description="Conoce la Academia de Baile: clases, formación, montajes coreográficos y servicios para tus eventos."
+>
+  <Header active="inicio" />
+  <main>
+    <HeroStage />
+    <IdentityPlate />
+    <DisciplineIndex client:visible />
+    <FeaturedShowcase />
+    <ProcessSteps />
+    <NarrowCta />
+  </main>
+  <Footer />
+</BaseLayout>

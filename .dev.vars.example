@@ -1,0 +1,5 @@
+# Variables de entorno locales para Cloudflare Pages (wrangler pages dev)
+# Renombra a .dev.vars para pruebas locales con bindings o SSR.
+PUBLIC_SITE_URL=http://localhost:4321
+SUPABASE_URL=
+SUPABASE_ANON_KEY=

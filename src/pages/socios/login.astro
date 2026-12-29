@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthPortal from '../../islands/AuthPortal.tsx';
+import '../../styles/socios.css';
+---
+
+<BaseLayout
+  title="Acceso de socios | Academia de Baile"
+  bodyClass="cb-body login-page"
+  isPublic={false}
+>
+  <main class="background-radial">
+    <div class="login-layout">
+      <section class="login-showcase" aria-label="Academia de Baile">
+        <a class="login-brand" href="/" aria-label="Volver al inicio de Academia de Baile">
+          <span class="login-brand-mark" aria-hidden="true">✳</span>
+          <span>ACADEMIA <b>DE BAILE</b></span>
+        </a>
+
+        <div class="showcase-copy">
+          <span class="showcase-kicker"><i></i> ACCESO PARA SOCIOS</span>
+          <h1>El ritmo<br />también se<br /><em>construye</em><br />en equipo.</h1>
+          <p>Entra a tu espacio de la academia y mantente al día con tus horarios, ensayos y actividades.</p>
+          <div class="showcase-tags" aria-label="Actividades de la academia">
+            <span>APRENDE</span>
+            <span>CREA</span>
+            <span>DISFRUTA</span>
+          </div>
+        </div>
+
+        <p class="showcase-footnote">ACADEMIA DE BAILE <span>·</span> COMUNIDAD EN MOVIMIENTO</p>
+      </section>
+
+      <AuthPortal client:load mode="login" />
+    </div>
+  </main>
+</BaseLayout>

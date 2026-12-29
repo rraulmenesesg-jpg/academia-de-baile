@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import InnerHero from '../components/InnerHero.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Nuestro trabajo | Academia de Baile"
+  description="Descubre ejemplos de montajes y propuestas coreográficas para celebraciones y presentaciones."
+>
+  <Header active="trabajo" />
+  <main>
+    <InnerHero
+      titleMain="Ideas que toman forma"
+      titleEmphasis="a través del baile."
+      description="La coreografía convierte una canción en una experiencia. Explora algunos ejemplos de proyectos que se pueden preparar para cada ocasión."
+      ctaLabel="Conoce los servicios →"
+      ctaHref="/servicios"
+    />
+
+    <section class="cb-latest" aria-labelledby="work-title">
+      <h2 class="cb-ruled-title" id="work-title"><em>Ideas de</em><strong>Montaje</strong></h2>
+      <div class="cb-latest-grid">
+        <article class="cb-story">
+          <div class="cb-story-plate">
+            <span class="cb-story-tag">Ejemplo 01</span>
+            <span class="cb-story-symbol" aria-hidden="true">XV</span>
+            <span class="cb-story-caption">Una entrada inolvidable</span>
+          </div>
+          <div class="cb-story-copy">
+            <span class="cb-story-topic">Celebraciones</span>
+            <h3>Coreografía para XV años</h3>
+            <p>Una propuesta para organizar entrada, vals y momentos coreográficos con la quinceañera y sus acompañantes.</p>
+          </div>
+        </article>
+
+        <article class="cb-story">
+          <div class="cb-story-plate">
+            <span class="cb-story-tag">Ejemplo 02</span>
+            <span class="cb-story-symbol" aria-hidden="true">∞</span>
+            <span class="cb-story-caption">Un momento para recordar</span>
+          </div>
+          <div class="cb-story-copy">
+            <span class="cb-story-topic">Eventos</span>
+            <h3>Baile para bodas</h3>
+            <p>Ideas para el primer baile, una entrada especial o una coreografía grupal que acompañe la celebración.</p>
+          </div>
+        </article>
+
+        <article class="cb-story">
+          <div class="cb-story-plate">
+            <span class="cb-story-tag">Ejemplo 03</span>
+            <span class="cb-story-symbol" aria-hidden="true">03</span>
+            <span class="cb-story-caption">El equipo en escena</span>
+          </div>
+          <div class="cb-story-copy">
+            <span class="cb-story-topic">Presentaciones</span>
+            <h3>Montaje grupal</h3>
+            <p>Secuencias y transiciones para grupos que desean presentar una rutina coordinada en un evento o exhibición.</p>
+          </div>
+        </article>
+      </div>
+      <p class="work-disclaimer">Nota: los diseños son ejemplos de presentación, no fotografías ni proyectos documentados. El montaje final se define de acuerdo con cada evento.</p>
+    </section>
+
+    <section class="cb-dark-process" aria-labelledby="process-work-title">
+      <h2 class="cb-ruled-title" id="process-work-title"><em>De una idea a</em><strong>Escena</strong></h2>
+      <div class="cb-dark-steps">
+        <article>
+          <span>01 / INICIO</span>
+          <h3>Cuéntanos tu idea</h3>
+          <p>Define el tipo de evento, la canción y las personas que participarán.</p>
+        </article>
+        <article>
+          <span>02 / ESTRUCTURA</span>
+          <h3>Diseñamos el montaje</h3>
+          <p>Se propone una estructura acorde con el estilo y el nivel del grupo.</p>
+        </article>
+        <article>
+          <span>03 / ENSAYO</span>
+          <h3>Preparamos la presentación</h3>
+          <p>Se organizan los ensayos y los detalles para llegar con seguridad al evento.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

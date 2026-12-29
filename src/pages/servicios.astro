@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import InnerHero from '../components/InnerHero.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/servicios.css';
+---
+
+<BaseLayout
+  title="Servicios de danza | Academia de Baile"
+  description="Conoce ejemplos de servicios y propuestas de coreografía para XV años, eventos y bodas."
+>
+  <Header active="servicios" />
+  <main class="services-page">
+    <InnerHero
+      titleMain="Tu evento."
+      titleEmphasis="Tu música. Tu momento."
+      description="Una coreografía puede convertir una celebración en un recuerdo especial. Revisa estas ideas de servicio y adapta el montaje a lo que necesitas."
+      ctaLabel="Ver ejemplos de montajes →"
+      ctaHref="/nuestro-trabajo"
+    />
+
+    <section class="service-band">
+      <div class="service-ledger">
+        <div class="service-ledger-head">
+          <span class="service-num">01 / XV años</span>
+          <h2>Coreografías para <em>XV básico.</em></h2>
+          <p>Una opción de montaje para organizar los momentos principales de la celebración y comenzar a trabajar una rutina.</p>
+        </div>
+        <div class="service-rows">
+          <article class="service-row">
+            <span class="service-row-index">01.1</span>
+            <div>
+              <h3>Vals y entrada</h3>
+              <p>Organización de los pasos principales para una entrada o baile tradicional.</p>
+            </div>
+          </article>
+          <article class="service-row">
+            <span class="service-row-index">01.2</span>
+            <div>
+              <h3>Rutina inicial</h3>
+              <p>Secuencia sencilla para practicar coordinación, posiciones y cambios de formación.</p>
+            </div>
+          </article>
+          <article class="service-row">
+            <span class="service-row-index">01.3</span>
+            <div>
+              <h3>Ensayo guiado</h3>
+              <p>Preparación de los movimientos y repaso de la coreografía con el grupo.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-band service-band-alt">
+      <div class="service-ledger">
+        <div class="service-ledger-head">
+          <span class="service-num">02 / XV años</span>
+          <h2>Coreografías para <em>XV pro.</em></h2>
+          <p>Una propuesta con más elementos coreográficos para quienes buscan un montaje con cambios y participación grupal.</p>
+        </div>
+        <div class="service-rows">
+          <article class="service-row">
+            <span class="service-row-index">02.1</span>
+            <div>
+              <h3>Montaje personalizado</h3>
+              <p>Diseño de una secuencia a partir de la música, el estilo y la idea del evento.</p>
+            </div>
+          </article>
+          <article class="service-row">
+            <span class="service-row-index">02.2</span>
+            <div>
+              <h3>Cambios de formación</h3>
+              <p>Ideas para entradas, desplazamientos y transiciones entre participantes.</p>
+            </div>
+          </article>
+          <article class="service-row">
+            <span class="service-row-index">02.3</span>
+            <div>
+              <h3>Preparación escénica</h3>
+              <p>Repaso de tiempos, posiciones y coordinación para presentar el montaje.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-band">
+      <div class="service-ledger">
+        <div class="service-ledger-head">
+          <span class="service-num">03 / Celebraciones</span>
+          <h2>Coreografías para <em>bodas.</em></h2>
+          <p>Ideas para hacer del baile un momento especial, desde una presentación en pareja hasta una sorpresa con familiares y amistades.</p>
+        </div>
+        <div class="service-rows">
+          <article class="service-row">
+            <span class="service-row-index">03.1</span>
+            <div>
+              <h3>Primer baile</h3>
+              <p>Una secuencia para acompañar la canción elegida por la pareja.</p>
+            </div>
+          </article>
+          <article class="service-row">
+            <span class="service-row-index">03.2</span>
+            <div>
+              <h3>Entrada especial</h3>
+              <p>Una propuesta de pasos y desplazamientos para abrir la celebración.</p>
+            </div>
+          </article>
+          <article class="service-row">
+            <span class="service-row-index">03.3</span>
+            <div>
+              <h3>Baile grupal</h3>
+              <p>Una coreografía para integrar a familiares, amistades o integrantes del cortejo.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-callout">
+      <div class="service-callout-inner">
+        <div>
+          <span class="service-num">Propuesta personalizada</span>
+          <h2>La cotización depende de <em>tu proyecto.</em></h2>
+          <p>El alcance, la duración, el número de participantes y los ensayos se definen directamente para cada evento. Los ejemplos de esta página no representan tarifas ni paquetes confirmados.</p>
+        </div>
+        <a class="cb-pill" href="/clases">Conocer la academia →</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

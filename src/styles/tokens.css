@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Design Tokens — Extraídos de Screenhawk (family:call-sheet-bureau)
+   ========================================================================== */
+:root {
+  --c-bg: #eff3fa;
+  --c-surface: #fbfcff;
+  --c-ink: #101823;
+  --c-muted: #485772;
+  --c-line: #bcc7d9;
+  --c-fill: #e0e8f7;
+  --c-accent: #304eb7;
+  --c-on-accent: #fbfcff;
+  --c-danger: #a13457;
+  --c-brand: #647be8;
+  --c-on-brand: #101823;
+  --c-dark: #101823;
+  --c-dark-soft: #182334;
+  --c-dark-line: #43516d;
+  --c-on-dark: #acbaff;
+  --c-accent-paper: #bac7ff;
+  --c-scrim: #10182372;
+
+  --font-body: 'DM Sans', Arial, sans-serif;
+  --font-display: 'Space Grotesk', Arial, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --fw-medium: 500;
+  --fs-body: 16px;
+  --lh-body: 1.375;
+
+  --cb-gutter: 60px;
+  --cb-header-height: 112px;
+  --cb-rail-height: 0px;
+  --cb-title: 100px;
+  --cb-statement: 130px;
+
+  --cb-pill: 999px;
+  --cb-ease: cubic-bezier(.2, .7, .2, 1);
+  --cb-speed: 260ms;
+  --ra-duration-1: 175ms;
+  --ra-duration-2: 210ms;
+  --ra-ease-1: ease-out;
+
+  color-scheme: light;
+}
+
+@media (max-width: 999px) {
+  :root {
+    --cb-gutter: 32px;
+    --cb-header-height: 68px;
+    --cb-rail-height: 68px;
+    --cb-title: 65px;
+    --cb-statement: 82px;
+    --fs-body: 15px;
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --cb-gutter: 20px;
+    --cb-title: 38px;
+    --cb-statement: 45px;
+    --fs-body: 14px;
+    --lh-body: 1.43;
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes cb-page-out {
+  to { opacity: 0; }
+}
+
+@keyframes cb-page-in {
+  from { opacity: 0; }
+}
+
+html[data-motion="page"]::view-transition-old(root) {
+  animation: var(--ra-duration-1) var(--ra-ease-1) both cb-page-out;
+}
+
+html[data-motion="page"]::view-transition-new(root) {
+  animation: var(--ra-duration-2) var(--ra-ease-1) both cb-page-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+  }
+}

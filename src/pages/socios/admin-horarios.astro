@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdminSchedule from '../../islands/AdminSchedule.tsx';
+import '../../styles/socios.css';
+---
+
+<BaseLayout
+  title="Administración | Academia de Baile"
+  bodyClass="cb-body pagina-app"
+  isPublic={false}
+>
+  <AdminSchedule client:load />
+</BaseLayout>

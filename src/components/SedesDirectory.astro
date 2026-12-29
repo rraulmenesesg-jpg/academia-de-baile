@@ -1,0 +1,136 @@
+<section class="locations-section" id="sedes">
+  <div class="schedule-title">
+    <div>
+      <span class="schedule-kicker">Dónde encontrarnos</span>
+      <h2>Conoce las sedes</h2>
+    </div>
+    <p>Selecciona una sede desde la programación o usa los accesos rápidos.</p>
+  </div>
+
+  <nav class="sedes-nav" id="sedes-nav" aria-label="Navegación de sedes">
+    <button type="button" data-sede-target="sede-axa" class="active">Axapusco</button>
+    <button type="button" data-sede-target="sede-sma">Santa María</button>
+    <button type="button" data-sede-target="sede-otm">Otumba</button>
+    <button type="button" data-sede-target="sede-info">Información de clases</button>
+  </nav>
+
+  <div class="sedes-container">
+    <section id="sede-axa" class="sede-card">
+      <div class="sede-header">
+        <span>Sede 01</span>
+        <h3>Sede principal · Axapusco</h3>
+        <p>Consulta la programación vinculada con esta sede.</p>
+      </div>
+      <div class="sede-body">
+        <div class="map-placeholder">
+          <strong>Ubicación de Axapusco</strong>
+          <small>Solicita a la academia la dirección exacta antes de tu visita.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="sede-sma" class="sede-card">
+      <div class="sede-header">
+        <span>Sede 02</span>
+        <h3>Sede Santa María</h3>
+        <p>Revisa los horarios y confirma la disponibilidad.</p>
+      </div>
+      <div class="sede-body">
+        <div class="map-placeholder">
+          <strong>Ubicación de Santa María</strong>
+          <small>Solicita a la academia la dirección exacta antes de tu visita.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="sede-otm" class="sede-card">
+      <div class="sede-header">
+        <span>Sede 03</span>
+        <h3>Sede Otumba</h3>
+        <p>Consulta qué clases están programadas en esta sede.</p>
+      </div>
+      <div class="sede-body">
+        <div class="map-placeholder">
+          <strong>Ubicación de Otumba</strong>
+          <small>Solicita a la academia la dirección exacta antes de tu visita.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="sede-info" class="sede-card sede-info-card">
+      <div class="sede-header">
+        <span>Antes de comenzar</span>
+        <h3>Más sobre las clases</h3>
+        <p>Información general para elegir el grupo que se adapta a ti.</p>
+      </div>
+      <div class="sede-body">
+        <div class="caracteristicas-container">
+          <article class="caracteristica-card">
+            <span class="caracteristica-index">01 / COSTOS</span>
+            <h4>Costos de referencia</h4>
+            <p>Clases para kits: <strong>$30 MXN</strong>.<br />Clase intermedia: <strong>$35 MXN</strong>.<br />Maestro invitado: <strong>+$40 MXN</strong>.</p>
+            <small>Los costos pueden variar cuando hay maestros invitados.</small>
+          </article>
+          <article class="caracteristica-card">
+            <span class="caracteristica-index">02 / EDADES</span>
+            <h4>Clases para kits</h4>
+            <p>Grupo dirigido a niñas, niños y jóvenes de <strong>5 a 13 años</strong>, de acuerdo con la información actual de la academia.</p>
+          </article>
+          <article class="caracteristica-card">
+            <span class="caracteristica-index">03 / INICIO</span>
+            <h4>Nivel básico</h4>
+            <p>Para quienes comienzan. Permite trabajar los fundamentos, la coordinación y la confianza al bailar.</p>
+          </article>
+          <article class="caracteristica-card">
+            <span class="caracteristica-index">04 / TÉCNICA</span>
+            <h4>Nivel intermedio</h4>
+            <p>Para personas que ya tienen experiencia y buscan continuar desarrollando su técnica y sus rutinas.</p>
+          </article>
+          <article class="caracteristica-card">
+            <span class="caracteristica-index">05 / PRÁCTICA</span>
+            <h4>Clases de rutina</h4>
+            <p>Sesiones enfocadas en practicar secuencias, mantenerse en movimiento y entrenar en grupo.</p>
+          </article>
+          <article class="caracteristica-card">
+            <span class="caracteristica-index">06 / ESCENA</span>
+            <h4>Clases de montaje</h4>
+            <p>Sesiones para preparar coreografías y formar parte de montajes para eventos sociales.</p>
+            <small>La programación habitual indicada por la academia es los viernes.</small>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<script>
+  function highlightAndScrollSede(id: string) {
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    document.querySelectorAll('.sedes-nav button').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-sede-target') === id);
+    });
+
+    document.querySelectorAll('.sede-card').forEach((card) => card.classList.remove('is-highlighted'));
+    target.classList.add('is-highlighted');
+    window.setTimeout(() => target.classList.remove('is-highlighted'), 1400);
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll('.sedes-nav button[data-sede-target]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-sede-target');
+        if (id) highlightAndScrollSede(id);
+      });
+    });
+
+    window.addEventListener('fda:jump-sede', (e) => {
+      const custom = e as CustomEvent<string>;
+      if (custom.detail) highlightAndScrollSede(custom.detail);
+    });
+  });
+</script>

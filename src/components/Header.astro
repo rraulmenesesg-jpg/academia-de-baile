@@ -1,0 +1,29 @@
+---
+interface Props {
+  active: 'inicio' | 'clases' | 'trabajo' | 'servicios';
+  sedesHref?: string;
+}
+
+const { active, sedesHref = '/clases#sedes' } = Astro.props;
+---
+
+<header class="cb-header" data-cb-header>
+  <nav class="cb-rail" aria-label="Navegación principal">
+    <a href="/" aria-current={active === 'inicio' ? 'page' : undefined}>Inicio</a>
+    <a href="/clases" aria-current={active === 'clases' ? 'page' : undefined}>Clases</a>
+    <a href="/nuestro-trabajo" aria-current={active === 'trabajo' ? 'page' : undefined}>Trabajo</a>
+    <a href="/servicios" aria-current={active === 'servicios' ? 'page' : undefined}>Servicios</a>
+  </nav>
+  <a class="cb-wordmark" href="/" aria-label="Academia de Baile, inicio">
+    <svg class="cb-wordmark-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="29" height="29" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="1.5" />
+      <line x1="16" y1="3" x2="16" y2="29" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+    <span>Academia<br />de Baile</span>
+  </a>
+  <nav class="cb-utilities" aria-label="Accesos rápidos">
+    <a class="cb-sedes-link" href={sedesHref}>Sedes</a>
+    <a class="cb-pill" href="/socios/login">Acceso socios</a>
+  </nav>
+</header>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import InnerHero from '../components/InnerHero.astro';
+import ScheduleBoard from '../islands/ScheduleBoard.tsx';
+import SedesDirectory from '../components/SedesDirectory.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/clases.css';
+---
+
+<BaseLayout
+  title="Clases y horarios | Academia de Baile"
+  description="Consulta los horarios públicos, las sedes y la información general de las clases de la Academia de Baile."
+>
+  <Header active="clases" sedesHref="#sedes" />
+  <main class="schedule-page">
+    <InnerHero
+      titleMain="Encuentra tu espacio"
+      titleEmphasis="para bailar."
+      description="Revisa la programación por día y horario. Selecciona cualquier bloque activo para consultar su sede y las características de las clases."
+      ctaLabel="Ir a los horarios ↓"
+      ctaHref="#horarios"
+    />
+    <ScheduleBoard client:visible />
+    <SedesDirectory />
+  </main>
+  <Footer />
+</BaseLayout>

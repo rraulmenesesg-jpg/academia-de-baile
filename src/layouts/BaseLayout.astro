@@ -1,0 +1,126 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  bodyClass?: string;
+  isPublic?: boolean;
+}
+
+const {
+  title,
+  description = 'Academia de Baile: clases, formación por niveles, montajes coreográficos y servicios para eventos.',
+  bodyClass = 'cb-body cb-has-dark-hero',
+  isPublic = true
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es-MX" data-motion="page">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101823" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="icon" type="image/png" href="/assets/icon.png" />
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass} id="top">
+    <slot />
+    {
+      isPublic && (
+        <script>
+          import gsap from 'gsap';
+          import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+          gsap.registerPlugin(ScrollTrigger);
+
+          function setupHeader() {
+            const header = document.querySelector('[data-cb-header]');
+            if (!header) return;
+            const update = () => header.classList.toggle('cb-scrolled', window.scrollY > 46);
+            update();
+            window.addEventListener('scroll', update, { passive: true });
+          }
+
+          function setupMotion() {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const wide = window.matchMedia('(min-width: 1000px)').matches;
+            if (reduce) return;
+
+            ScrollTrigger.getAll().forEach((t) => t.kill());
+
+            const heroStage = document.querySelector('.cb-welcome-matte');
+            const heroTitle = document.querySelector('.cb-welcome h1');
+            const innerTitle = document.querySelector('.cb-inner-hero h1');
+
+            if (heroStage && heroTitle) {
+              gsap.from(heroStage, { y: 20, duration: 0.85, ease: 'power3.out', clearProps: 'transform' });
+              gsap.from(heroTitle, { y: 26, duration: 0.95, delay: 0.08, ease: 'power3.out', clearProps: 'transform' });
+            } else if (innerTitle) {
+              gsap.from(innerTitle, { y: 20, duration: 0.8, ease: 'power3.out', clearProps: 'transform' });
+            }
+
+            const identityPlate = document.querySelector('.cb-identity');
+            if (identityPlate) {
+              gsap.fromTo(
+                identityPlate,
+                { y: 26 },
+                {
+                  y: -14,
+                  ease: 'none',
+                  scrollTrigger: { trigger: identityPlate, start: 'top 92%', end: 'bottom 20%', scrub: 0.55 }
+                }
+              );
+            }
+
+            const profileGrid = document.querySelector('.cb-profile-grid');
+            if (profileGrid && wide) {
+              const cards = [...profileGrid.querySelectorAll('.cb-profile')];
+              cards.forEach((card, idx) => {
+                const offset = idx % 3 === 1 ? -28 : 18;
+                gsap.fromTo(
+                  card,
+                  { y: -offset },
+                  {
+                    y: offset,
+                    ease: 'none',
+                    scrollTrigger: { trigger: profileGrid, start: 'top 85%', end: 'bottom 15%', scrub: 0.65 }
+                  }
+                );
+              });
+            }
+
+            const processItems = document.querySelectorAll('.cb-process-grid li');
+            if (processItems.length) {
+              gsap.from(processItems, {
+                y: 22,
+                duration: 0.7,
+                stagger: 0.09,
+                ease: 'power3.out',
+                clearProps: 'transform',
+                scrollTrigger: { trigger: '.cb-process-grid', start: 'top 84%', once: true }
+              });
+            }
+          }
+
+          document.addEventListener('astro:page-load', () => {
+            setupHeader();
+            setupMotion();
+          });
+        </script>
+      )
+    }
+  </body>
+</html>

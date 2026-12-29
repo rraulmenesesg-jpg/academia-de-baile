@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthPortal from '../../islands/AuthPortal.tsx';
+import '../../styles/socios.css';
+---
+
+<BaseLayout
+  title="Crear cuenta | Academia de Baile"
+  bodyClass="cb-body login-page"
+  isPublic={false}
+>
+  <main class="background-radial">
+    <AuthPortal client:load mode="register" />
+  </main>
+</BaseLayout>

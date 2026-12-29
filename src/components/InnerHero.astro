@@ -1,0 +1,21 @@
+---
+interface Props {
+  titleMain: string;
+  titleEmphasis: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const { titleMain, titleEmphasis, description, ctaLabel, ctaHref } = Astro.props;
+---
+
+<section class="cb-inner-hero">
+  <div class="cb-inner-hero-grid">
+    <h1>{titleMain} <em>{titleEmphasis}</em></h1>
+    <div class="cb-inner-hero-aside">
+      <p>{description}</p>
+      <a class="cb-pill cb-pill-light" href={ctaHref}>{ctaLabel}</a>
+    </div>
+  </div>
+</section>
